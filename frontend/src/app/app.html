@@ -1,0 +1,50 @@
+<main class="container">
+  <header class="header">
+    <h1>Gestionnaire de Tâches</h1>
+    <p class="subtitle">Angular + Node.js + PostgreSQL</p>
+  </header>
+
+  <form class="add-form" (ngSubmit)="addTask()">
+    <input
+      type="text"
+      name="title"
+      [(ngModel)]="newTitle"
+      placeholder="Ajouter une nouvelle tâche..."
+      autocomplete="off"
+    />
+    <button type="submit" [disabled]="!newTitle.trim()">Ajouter</button>
+  </form>
+
+  @if (error()) {
+    <div class="alert">{{ error() }}</div>
+  }
+
+  @if (loading()) {
+    <p class="status">Chargement des tâches...</p>
+  } @else if (tasks().length === 0) {
+    <p class="status">Aucune tâche pour le moment.</p>
+  } @else {
+    <ul class="task-list">
+      @for (task of tasks(); track task.id) {
+        <li class="task-item" [class.completed]="task.completed">
+          <label class="task-label">
+            <input
+              type="checkbox"
+              [checked]="task.completed"
+              (change)="toggleTask(task)"
+            />
+            <span>{{ task.title }}</span>
+          </label>
+          <button
+            type="button"
+            class="delete-btn"
+            (click)="deleteTask(task.id)"
+            aria-label="Supprimer"
+          >
+            Supprimer
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</main>
